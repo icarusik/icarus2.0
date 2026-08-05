@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICARUS | Produto</title>
+   <style>
+    /* ===== RESET ===== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#151515;
+    color:#fff;
+}
+
+/* ===== BOTÃO VOLTAR ===== */
+
+.btn-back{
+    position:absolute;
+    top:30px;
+    left:30px;
+
+    color:white;
+    text-decoration:none;
+
+    font-size:18px;
+    font-weight:600;
+
+    transition:.3s;
+}
+
+.btn-back:hover{
+    opacity:.7;
+}
+
+/* ===== CONTAINER ===== */
+
+.produto-container{
+
+    width:95%;
+    max-width:1700px;
+
+    margin:30px auto;
+
+    display:grid;
+
+    grid-template-columns: 1.6fr 0.8fr;
+
+    gap:80px;
+
+    align-items:start;
+}
+
+/* ===== GALERIA ===== */
+
+.galeria{
+
+    background:black;
+
+    padding:40px;
+
+    border-radius:5px;
+}
+
+/* FOTO PRINCIPAL */
+
+.imagem-principal{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+}
+
+.imagem-principal img{
+
+    width:100%;
+
+    max-width:540px;
+
+    border-radius:15px;
+
+    object-fit:cover;
+}
+
+/* MINIATURAS */
+
+.miniaturas{
+
+    display:flex;
+
+    gap:15px;
+
+    margin-top:30px;
+
+    justify-content:center;
+}
+
+.thumb{
+
+    width:95px;
+
+    height:95px;
+
+    border-radius:12px;
+
+    object-fit:cover;
+
+    cursor:pointer;
+
+    border:2px solid transparent;
+
+    transition:.3s;
+}
+
+.thumb:hover{
+
+    transform:scale(1.05);
+
+    border:2px solid white;
+}
+
+.thumb.active{
+
+    border:2px solid white;
+}
+
+/* ===== LADO DIREITO ===== */
+
+.informacoes{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:25px;
+
+    padding-top:50px;
+}
+
+.marca{
+
+    letter-spacing:5px;
+
+    color:#AFAFAF;
+
+    font-size:20px;
+}
+
+h1{
+
+    font-size:68px;
+
+    font-weight:700;
+}
+
+h2{
+
+    font-size:30px;
+
+    font-weight:700;
+}
+
+.descricao{
+
+    color:#CFCFCF;
+
+    line-height:35px;
+
+    font-size:24px;
+}
+
+/* ===== OPÇÕES ===== */
+
+.opcao{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+}
+
+.opcao h3{
+
+    font-size:34px;
+}
+
+/* ===== CORES ===== */
+
+.cores{
+
+    display:flex;
+
+    gap:18px;
+}
+
+.cor{
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+    border:3px solid white;
+
+    cursor:pointer;
+}
+
+.preta{
+
+    background:black;
+}
+
+.cinza{
+
+    background:gray;
+}
+
+.azul{
+
+    background:rgb(18, 1, 91);
+}
+
+/* ===== QUANTIDADE ===== */
+
+.quantidade{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+}
+
+.quantidade button{
+
+    width:55px;
+
+    height:55px;
+
+    background:transparent;
+
+    color:white;
+
+    border:1px solid #444;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-size:24px;
+
+    transition:.3s;
+}
+
+.quantidade button:hover{
+
+    background:white;
+
+    color:black;
+}
+
+.quantidade span{
+
+    font-size:28px;
+}
+
+/* ===== TAMANHOS ===== */
+
+.tamanhos{
+
+    display:flex;
+
+    gap:18px;
+}
+
+.tamanhos button{
+
+    width:70px;
+
+    height:60px;
+
+    background:transparent;
+
+    border:1px solid #444;
+
+    border-radius:12px;
+
+    color:white;
+
+    font-size:22px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.tamanhos button:hover{
+
+    background:white;
+
+    color:black;
+}
+
+.tamanhos button.ativo{
+
+    background:white;
+
+    color:black;
+}
+
+/* ===== BOTÕES ===== */
+
+.btn-carrinho{
+
+    margin-top:15px;
+
+    height:65px;
+
+    border:none;
+
+    border-radius:18px;
+
+    background:white;
+
+    color:black;
+
+    font-size:26px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.btn-carrinho:hover{
+
+    transform:scale(1.02);
+}
+
+.btn-comprar{
+
+    height:65px;
+
+    border-radius:18px;
+
+    border:2px solid white;
+
+    background:black;
+
+    color:white;
+
+    font-size:26px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    box-shadow:
+    0 0 12px white,
+    0 0 28px white;
+}
+
+.btn-comprar:hover{
+
+    background:white;
+
+    color:black;
+}
+
+/* ===== DETALHES ===== */
+
+.detalhes{
+
+    width:90%;
+
+    margin:80px auto;
+
+    color:white;
+}
+
+.detalhes h2{
+
+    margin-bottom:20px;
+}
+
+.detalhes p{
+
+    color:#BEBEBE;
+
+    line-height:30px;
+
+    font-size:20px;
+}
+
+/* ===== RELACIONADOS ===== */
+
+.relacionados{
+
+    width:90%;
+
+    margin:80px auto;
+}
+
+.cards{
+
+    display:flex;
+
+    gap:30px;
+
+    margin-top:30px;
+
+    flex-wrap:wrap;
+}
+
+.card{
+
+    width:280px;
+
+    background:#1f1f1f;
+
+    padding:20px;
+
+    border-radius:15px;
+
+    transition:.3s;
+}
+
+.card:hover{
+
+    transform:translateY(-8px);
+}
+
+.card img{
+
+    width:100%;
+
+    border-radius:12px;
+}
+
+.card h3{
+
+    margin-top:15px;
+
+    margin-bottom:10px;
+}
+
+.card span{
+
+    font-size:20px;
+}
+
+/* ===== RESPONSIVO ===== */
+
+@media(max-width:1100px){
+
+.produto-container{
+
+    grid-template-columns:1fr;
+
+}
+
+.informacoes{
+
+    padding-top:0;
+}
+
+h1{
+
+    font-size:50px;
+}
+
+} </style>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- BOTÃO VOLTAR -->
+    <a href="file:///C:/Users/Yuri%20Hideji/OneDrive/Documentos/ik/icarus/icarus.web/index.html" class="btn-back">← Voltar</a>
+
+    <main class="produto-container">
+
+        <!-- LADO ESQUERDO -->
+        <section class="galeria">
+
+            <div class="imagem-principal">
+                <img src="shorts preto.jpeg" id="imagemPrincipal">
+            </div>
+
+            <div class="miniaturas">
+
+                <img src="shorts preto.jpeg" class="thumb"> 
+
+                <img src="shorts azull.jpeg" class="thumb">
+
+                <img src="shorts cinza (2).jpeg" class="thumb">
+
+                <img src="tamanho shorts.jpeg" class="thumb">
+
+                
+                
+
+            </div>
+
+        </section>
+
+        <!-- LADO DIREITO -->
+        <section class="informacoes">
+
+            <span class="marca">
+                ICARUS
+            </span>
+
+            <h1>
+                SHORTS IK
+            </h1>
+
+            <h2>
+                R$ 89,00
+            </h2>
+
+            <p class="descricao">
+
+                Modelagem Baggy.
+
+                Moletom Premium.            
+
+                Costura Reforçada.
+
+                Muito conforto e estilo.
+                (POUCAS UNIDADES*)
+
+            </p>
+
+            <!-- CORES -->
+
+           <div class="opcao">
+
+    <h3>Escolha a cor</h3>
+
+    <div class="cores">
+
+        <button
+            class="cor preta"
+            data-cor="preta"
+            data-imagem="shorts preto.jpeg">
+        </button>
+
+        <button
+            class="cor cinza"
+            data-cor="cinza"
+            data-imagem="shorts cinza (2).jpeg">
+        </button>
+
+        
+        <button
+            class="cor azul"
+            data-cor="azul"
+            data-imagem="shorts azull.jpeg">
+        </button>
+    </div>
+
+    <p class="cor-selecionada">
+        Cor: <span id="nomeCor">Preto</span>
+    </p>
+
+</div>
+
+            <!-- QUANTIDADE -->
+
+            <div class="opcao">
+
+                <h3>Quantidade</h3>
+
+                <div class="quantidade">
+
+                    <button>-</button>
+
+                    <span>1</span>
+
+                    <button>+</button>
+
+                </div>
+
+            </div>
+
+            <!-- TAMANHOS -->
+
+            <div class="opcao">
+
+                <h3>Tamanho</h3>
+
+                <div class="tamanhos">
+
+                     <button>P</button>
+                     <button>M</button>
+                     <button>G</button>
+                    <button>GG</button>
+
+                </div>
+
+            </div>
+
+            <!-- BOTÕES -->
+
+            <button class="btn-carrinho">
+
+                Adicionar ao Carrinho
+
+            </button>
+
+            <button class="btn-comprar">
+
+                Comprar Agora
+
+            </button>
+
+            <!-- INFORMAÇÕES -->
+
+            <div class="extras">
+
+                <div class="extra">
+
+                  
+
+                </div>
+
+                <div class="extra">
+
+                    🔒 Compra 100% Segura
+
+                </div>
+
+                <div class="extra">
+
+                    💳 Parcelamento em até 2x
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- DESCRIÇÃO -->
+
+    <section class="detalhes">
+
+        <h2>
+
+            Descrição
+
+        </h2>
+
+        <p>
+
+            A SHORTS IK foi desenvolvida para oferecer conforto,
+            qualidade e um visual minimalista.
+
+            Possui modelagem BAGGY,
+            tecido premium,
+            acabamento reforçado
+            e bordados exclusivos ICARUS.
+
+        </p>
+
+    </section>
+
+    <!-- PRODUTOS RELACIONADOS -->
+
+    <section class="relacionados">
+
+
+        </div>
+
+    </section>
+
+    <script src="shorts.js"></script>
+    
